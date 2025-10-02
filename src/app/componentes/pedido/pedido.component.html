@@ -1,0 +1,129 @@
+<div class="nav2">
+    <nav>
+        <ul>
+            <li><a [routerLink]="['.']" fragment="hamburguesas" [class.active]="isActive('hamburguesas')"
+                    class="texto">Hamburguesas</a></li>
+            <li><a [routerLink]="['.']" fragment="de-pollo" [class.active]="isActive('de-pollo')" class="texto">De
+                    pollo</a></li>
+            <li><a [routerLink]="['.']" fragment="complementos" [class.active]="isActive('complementos')"
+                    class="texto">Complementos</a></li>
+            <li><a [routerLink]="['.']" fragment="postres" [class.active]="isActive('postres')"
+                    class="texto">Postres</a></li>
+            <li><a [routerLink]="['.']" fragment="bebidas" [class.active]="isActive('bebidas')"
+                    class="texto">Bebidas</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="texto title-wrapper main-content">
+    <div class="menu-section">
+        <section id="hamburguesas">
+            <h3>Hamburguesas</h3>
+            <div class="menu-items">
+                <div class="menu-item card" *ngFor="let item of hamburguesas">
+                    <div class="menu-item-content">
+                        <h4>{{item.name}}</h4>
+                        <p class="description">{{item.description}}</p>
+                        <p class="price">{{item.price | currency}}</p>
+                        <button (click)="addToCart(item)" class="custom-button button is-primary">Añadir al carrito</button>
+                    </div>
+                    <div class="menu-item-image">
+                        <img [src]="item.image" [alt]="item.name">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="de-pollo">
+            <h3>De pollo</h3>
+            <div class="menu-items">
+                <div class="menu-item card" *ngFor="let item of depollo">
+                    <div class="menu-item-content">
+                        <h4>{{item.name}}</h4>
+                        <p class="description">{{item.description}}</p>
+                        <p class="price">{{item.price | currency}}</p>
+                        <button (click)="addToCart(item)" class="custom-button button is-primary">Añadir al carrito</button>
+                    </div>
+                    <div class="menu-item-image">
+                        <img [src]="item.image" [alt]="item.name">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="complementos">
+            <h3>Complementos</h3>
+            <div class="menu-items">
+                <div class="menu-item card" *ngFor="let item of complementos">
+                    <div class="menu-item-content">
+                        <h4>{{item.name}}</h4>
+                        <p class="description">{{item.description}}</p>
+                        <p class="price">{{item.price | currency}}</p>
+                        <button (click)="addToCart(item)" class="custom-button button is-primary">Añadir al carrito</button>
+                    </div>
+                    <div class="menu-item-image">
+                        <img [src]="item.image" [alt]="item.name">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="postres">
+            <h3>Postres</h3>
+            <div class="menu-items">
+                <div class="menu-item card" *ngFor="let item of postres">
+                    <div class="menu-item-content">
+                        <h4>{{item.name}}</h4>
+                        <p class="description">{{item.description}}</p>
+                        <p class="price">{{item.price | currency}}</p>
+                        <button (click)="addToCart(item)" class="custom-button button is-primary">Añadir al carrito</button>
+                    </div>
+                    <div class="menu-item-image">
+                        <img [src]="item.image" [alt]="item.name">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bebidas">
+            <h3>Bebidas</h3>
+            <div class="menu-items">
+                <div class="menu-item card" *ngFor="let item of bebidas">
+                    <div class="menu-item-content">
+                        <h4>{{item.name}}</h4>
+                        <p class="description">{{item.description}}</p>
+                        <p class="price">{{item.price | currency}}</p>
+                        <button (click)="addToCart(item)" class="custom-button button is-primary">Añadir al carrito</button>
+                    </div>
+                    <div class="menu-item-image">
+                        <img [src]="item.image" [alt]="item.name">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="order-section">
+        <div class="order-card">
+            <h4>Orden</h4>
+            <select [(ngModel)]="orderOption">
+                <option *ngFor="let option of orderOptions" [value]="option" class="op">{{ option }}</option>
+                <!-- <option class="op">Recoger en tienda</option> -->
+            </select>
+            <p>Hoy, {{ todayDate }}</p>
+            <p>{{ timeToOrder }}</p>
+        </div>
+        <div class="order-card">
+            <h4>Carrito de Compras</h4>
+            <div id="cart">
+                <div *ngFor="let item of cart">
+                    <p>{{ item.name }} - {{ item.quantity }} x {{ item.price | currency }}</p>
+                    <button (click)="decreaseQuantity(item)" class="custom-button button is-primary">-</button>
+                    <button (click)="increaseQuantity(item)" class="custom-button button is-primary">+</button>
+                </div>
+                <p>Total: {{ getTotal() | currency }}</p>
+            </div>
+            <button (click)="goToPayment()" class="payment-button custom-button button is-primary">Pagar</button>
+        </div>
+    </div>
+</div>

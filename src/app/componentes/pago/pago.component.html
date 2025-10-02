@@ -1,0 +1,51 @@
+<div class="payment-container">
+  <h2>Pagar ahora</h2>
+  <div class="contact-info texto title-wrapper">
+    <h3>Información de contacto</h3>
+    <form>
+      <label for="name">Tu nombre</label>
+      <input id="name" type="text" placeholder="Tu nombre">
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" type="email" placeholder="Correo electrónico">
+
+      <label for="phone">Número de teléfono</label>
+      <div class="phone-input">
+        <span class="country-code">+52</span>
+        <input id="phone" type="tel" placeholder="Número de teléfono">
+      </div>
+    </form>
+  </div>
+
+  <div class="order-summary texto title-wrapper">
+    <h3>Resumen de la orden</h3>
+    <div class="order-details">
+      <p>{{ orderDetails?.location }}</p>
+      <p>Para comer en restaurante • Hoy {{ orderDetails?.time | date: 'd MMMM, y h:mm a' }}</p>
+      <div *ngFor="let item of orderDetails?.items" class="item">
+        <span class="item-name">{{ item.name }}</span>
+        <span class="item-price">{{ item.price | currency }}</span>
+      </div>
+      <div class="totals">
+        <p>Subtotal: <span>{{ orderDetails?.total | currency }}</span></p>
+        <p>Total: <span>{{ orderDetails?.total | currency }}</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="payment-methods texto title-wrapper">
+    <h3>Seleccionar método de pago</h3>
+    <p>Selecciona el método de pago para continuar</p>
+    <div class="method" (click)="selectPaymentMethod('VISA')">
+      <span>VISA</span>
+      <span class="arrow">></span>
+    </div>
+    <div class="method" (click)="selectPaymentMethod('MasterCard')">
+      <span>MasterCard</span>
+      <span class="arrow">></span>
+    </div>
+  </div>
+  
+  <button (click)="pay()" class="custom-button button is-primary texto title-wrapper">Pagar</button>
+  <button (click)="goBack()" class="custom-button button is-primary texto title-wrapper">Volver al menú</button>
+</div>

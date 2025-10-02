@@ -1,0 +1,22 @@
+<div class="profile-container">
+  <h2>Configuración de la cuenta</h2>
+  <div class="contact-info texto title-wrapper">
+      <h3>Información de perfil</h3>
+      <form [formGroup]="perfilForm" (ngSubmit)="onSubmit()">
+          <label for="username">Nombre de usuario</label>
+          <input id="username" formControlName="username" type="text" class="form-control" placeholder="Tu nombre">
+
+          <label for="email">Correo electrónico</label>
+          <input id="email" formControlName="email" type="email" class="form-control" placeholder="Correo electrónico">
+
+          <label for="phone">Número de teléfono</label>
+          <div class="phone-input">
+              <span class="country-code">+52</span>
+              <input id="phone" formControlName="number" type="text" class="form-control" placeholder="Número de teléfono">
+          </div>
+
+          <button type="submit" class="custom-button button is-primary texto title-wrapper">Guardar</button>
+          <button type="button" class="custom-button button is-danger texto title-wrapper" (click)="eliminarCuenta()">Eliminar cuenta</button>
+      </form>
+  </div>
+</div>

@@ -1,0 +1,270 @@
+@font-face {
+    font-family: 'Willow';
+    src: url('src/assets/fonts/Willow.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'gregonia';
+    src: url('src/assets/fonts/Gregonia.ttf') format('truetype');
+}
+
+/* *{
+    background-color: #f9e27f;
+} */
+
+.carousel {
+    margin-top: 20px;
+    /* Ajusta el margen superior si es necesario */
+}
+
+.carousel-item img {
+    height: 670px;
+    /* Ajusta la altura según tus necesidades */
+    width: 100%;
+    object-fit: cover;
+    /* Ajusta la imagen para que cubra el área del carrusel */
+}
+
+.card-container-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* Tres columnas de igual tamaño */
+    gap: 20px;
+    justify-items: center;
+    padding: 20px;
+}
+
+.card-container {
+    perspective: 1000px;
+    margin-top: -15px;
+    /* display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: center; */
+}
+
+.card-container2 {
+    perspective: 1000px;
+    margin-top: 30px;
+    margin-left: 50px;
+}
+
+.card-container3 {
+    perspective: 1000px;
+    margin-top: 90px;
+}
+
+.card {
+    width: 400px;
+    height: 300px;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    border: 5px solid #dddddd00;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+
+.card2 {
+    width: 200px;
+    height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card3 {
+    width: 200px;
+    height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card:hover {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background-color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.card-front img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+.card-back {
+    background: linear-gradient(to right, #ff0, #ffa500);
+    /* Degradado de amarillo a naranja */
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-title {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    font-size: 0.9em;
+    text-align: center;
+}
+
+
+/* Button styles */
+.buttons .button {
+    background-color: #f39c12;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.buttons .button:hover {
+    background-color: #e67e22;
+    transform: scale(1.05);
+}
+
+.title {
+    font-family: 'Willow';
+    margin-top: 20px;
+    padding: 60px;
+    margin: 0;
+}
+
+.titulo {
+    font-family: "Willow";
+    font-style: oblique;
+    font-size: 20px;
+}
+
+.texto {
+    font-family: "gregonia";
+    font-size: 20px;
+    text-align: center;
+}
+
+.texto a {
+    display: block;
+    text-align: justify;
+}
+
+/* Map styles */
+.map-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.mapa {
+    margin-top: -60px;
+    width: 900px;
+    height: 400px;
+    border: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.title-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    margin-bottom: 20px;
+}
+
+.button {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background-color: #f39c12;
+    color: #fff;
+    font-weight: bold;
+}
+
+.button:hover {
+    background-color: #e67e22;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Negro con 50% de opacidad */
+    z-index: 1; /* Para que se superponga sobre la imagen */
+  }
+
+  .carousel-caption {
+    z-index: 2;
+  }
+
+  .img-fluid {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    border-radius: 10%;
+  }
+  
+  /* img {
+    border-radius: 10%;
+  } */
+
+  .sobre-nosotros-text {
+    text-align: justify;
+    font-size: 0.8cm;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .custom-button {
+    background-color: #f39c12; /* Color de fondo */
+    color: #fff; /* Color del texto */
+    padding: 10px 20px; /* Relleno */
+    border-radius: 5px; /* Bordes redondeados */
+    text-decoration: none; /* Sin subrayado */
+    font-size: 16px; /* Tamaño de fuente */
+    font-weight: bold; /* Negrita */
+    transition: background-color 0.3s, transform 0.3s; /* Transiciones */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra */
+  }
+  
+  .custom-button:hover {
+    background-color: #e67e22; /* Color de fondo al pasar el mouse */
+    transform: scale(1.05); /* Escala al pasar el mouse */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2); /* Sombra al pasar el mouse */
+  }
+  
+/* .content-wrapper {
+    background-color: #f9e526;
+} */
